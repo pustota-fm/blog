@@ -1,0 +1,31 @@
+{{- $section := .FirstSection }}
+{{- with strings.TrimSuffix "tags" .Section }}{{ with site.GetPage (printf "/%s" .) }}{{ $section = . }}{{ end }}{{ end }}
+{{- $rss := "" }}
+{{- with $section }}{{ with .OutputFormats.Get "rss" }}{{ $rss = .RelPermalink }}{{ end }}{{ end }}
+{{- $startYear := now.Year }}
+{{- with site.RegularPages.ByDate }}{{ $startYear = (index . 0).Date.Year }}{{ end }}
+<footer class="border-t border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div class="max-w-md">
+        <div class="flex items-center gap-2 mb-2">
+          <img src="{{ site.Params.avatar | relURL }}" alt="" class="h-6 w-6 rounded-full object-cover">
+          <span class="font-semibold text-gray-900 dark:text-white">{{ site.Title }}</span>
+        </div>
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ site.Params.description }}</p>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        {{- with site.Params.social.telegram }}
+        <a href="{{ . }}" class="text-primary-600 dark:text-primary-400 hover:underline">Телеграм-канал</a>
+        {{- end }}
+        {{- with $rss }}
+        <a href="{{ . }}" class="text-primary-600 dark:text-primary-400 hover:underline">RSS</a>
+        {{- end }}
+      </div>
+    </div>
+    <div class="mt-8 pt-6 border-t border-gray-100 dark:border-neutral-900 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+      <p>© {{ site.Params.author }}, {{ if lt $startYear now.Year }}{{ $startYear }}–{{ end }}{{ now.Year }}</p>
+      <p>Сделано на <a href="https://gohugo.io" class="text-primary-600 dark:text-primary-400 hover:underline">Hugo</a></p>
+    </div>
+  </div>
+</footer>

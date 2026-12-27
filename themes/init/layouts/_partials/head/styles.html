@@ -1,0 +1,27 @@
+<!-- Tailwind собран заранее скриптом build-css.sh: Hugo только минифицирует
+     готовый tailwind.built.css, Node и Tailwind для сборки сайта не нужны -->
+{{ $tailwind := resources.Get "css/tailwind.built.css" }}
+{{ if not $tailwind }}
+  {{ errorf "assets/css/tailwind.built.css не найден — запустите themes/init/build-css.sh (см. README темы)" }}
+{{ end }}
+{{ if hugo.IsProduction }}
+  {{ $tailwind = $tailwind | resources.Minify | resources.Fingerprint }}
+{{ end }}
+<link rel="stylesheet" href="{{ $tailwind.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $tailwind.Data.Integrity }}"{{ end }}>
+
+<!-- Syntax Highlighting -->
+{{ if .Site.Params.highlight }}
+  {{ $style := .Site.Params.highlight.style | default "github" }}
+  {{ $syntax := resources.Get (printf "css/syntax-%s.css" $style) | resources.Minify }}
+  <link rel="stylesheet" href="{{ $syntax.RelPermalink }}">
+{{ end }}
+
+<!-- Custom CSS -->
+{{ $custom := resources.Get "css/custom.css" }}
+{{ if $custom }}
+  {{ if hugo.IsProduction }}
+    {{ $custom = $custom | resources.Minify | resources.Fingerprint }}
+  {{ end }}
+  <link rel="stylesheet" href="{{ $custom.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $custom.Data.Integrity }}"{{ end }}>
+{{ end }}
+

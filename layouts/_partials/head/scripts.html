@@ -1,0 +1,3 @@
+{{- /* В теме этот файл пустой: используем его, чтобы подключить стили блога после стилей темы */ -}}
+{{- $css := resources.Get "css/site.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

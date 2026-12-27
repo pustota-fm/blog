@@ -1,0 +1,75 @@
+baseURL = "https://pustota-fm.github.io/blog/"
+title = "Pustota.fm"
+theme = "init"
+defaultContentLanguage = "ru"
+locale = "ru-RU"
+enableRobotsTXT = true
+capitalizeListTitles = false   # теги как есть: «заметки», а не «Заметки»
+
+# json на главной — индекс для поиска; rss на главной — прежний адрес ленты /index.xml
+[outputs]
+  home = ["html", "json", "rss"]
+  section = ["html", "rss"]
+  taxonomy = ["html", "rss"]
+  term = ["html", "rss"]
+
+# Адреса постов и тегов сохранены со старого сайта
+[permalinks.page]
+  posts = "/posts/:slug/"
+[permalinks.term]
+  poststags = "/tags/:slug/"
+[permalinks.taxonomy]
+  poststags = "/tags/"
+
+# Тема находит теги раздела по имени таксономии: <раздел>tags
+[taxonomies]
+  poststag = "poststags"
+
+# «Похожие заметки» — по общим тегам
+[related]
+  includeNewer = true
+  threshold = 50
+  toLower = true
+  [[related.indices]]
+    name = "poststags"
+    weight = 100
+
+[params]
+  author = "Мирра Трубникова"
+  description = "Блог о Дизайне Человека с Миррой Трубниковой"
+  mainSections = ["posts"]   # заметки этих разделов — на главной и в поиске
+  avatar = "pictures/userpic/userpic@2x.jpg"
+  avatarSquare = "pictures/userpic/userpic-square@2x.jpg"
+  homeAvatar = "pictures/userpic/userpic-square@2x.jpg"
+  images = ["pictures/userpic/userpic-large@2x.jpg"]
+  search = true
+  toc = true
+  [params.highlight]
+    style = "github"
+  [params.social]
+    telegram = "https://t.me/k_sebe_tochno"
+
+[[menu.main]]
+  name = "Блог"
+  pageRef = "/posts"
+  weight = 1
+[[menu.main]]
+  name = "Путь Солнца"
+  pageRef = "/poststags/путь солнца"
+  weight = 2
+[[menu.main]]
+  name = "Напутствия"
+  pageRef = "/poststags/напутствия"
+  weight = 3
+[[menu.main]]
+  name = "Телеграм-канал"
+  url = "https://t.me/k_sebe_tochno"
+  weight = 4
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true   # в постах есть сырой HTML: таблицы, выделения
+  [markup.highlight]
+    noClasses = false
+    lineNos = false

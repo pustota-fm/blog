@@ -1,0 +1,10 @@
+name = "init"
+description = "Тема для русскоязычного блога: лента-карточки, оглавление, поиск с русской морфологией, копирование кода, галереи"
+license = "MIT"
+min_version = "0.146.0"
+tags = ["blog", "russian", "tailwind", "dark mode", "search"]
+
+[original]
+  name = "Nimbus"
+  author = "K S Pavan Kumar"
+  repo = "https://github.com/k-s-pavan-kumar/hugo-nimbus"

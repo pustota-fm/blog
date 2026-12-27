@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="text-gray-600 dark:text-gray-400 mb-6">{{ . }}</p>
+  {{- end }}
+
+  {{- /* Теги раздела: таксономия называется <раздел>tags */}}
+  {{- with site.Taxonomies }}{{ with index . (printf "%stags" $.Section) }}
+  <div class="mb-10">
+    {{- $terms := slice }}
+    {{- range .Alphabetical }}{{ $terms = $terms | append .Page }}{{ end }}
+    {{ partial "tag-pills.html" (dict "terms" $terms) }}
+  </div>
+  {{- end }}{{ end }}
+
+  {{- with .Pages.ByDate.Reverse }}
+  {{ partial "post-grid.html" . }}
+  {{- else }}
+  <p class="text-gray-600 dark:text-gray-400">Заметок пока нет.</p>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,16 @@
+# Hugo build output & caches
+public/
+resources/
+.hugo_build.lock
+# assets/css/tailwind.built.css коммитится намеренно — это собранный CSS.
+# Пересборка после правки классов: ./build-css.sh (standalone Tailwind CLI)
+
+# OS junk
+.DS_Store
+._.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
