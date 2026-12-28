@@ -99,8 +99,9 @@ Material ambition and the discipline to go at it alone. The energy that fuels th
 
 Урок линии:
 
-|In times of decrease selfishness is justified|Во времена упадка эгоизм оправдан|
+|||
 |---|---|
+|In times of decrease selfishness is justified|Во времена упадка эгоизм оправдан|
 
 
 
@@ -123,8 +124,9 @@ Material ambition and the discipline to go at it alone. The energy that fuels th
 
 Интересно, что исправление — это скорее ключ 3-й линии, чем 4-й. Но здесь это часть урока, в котором троечная тема звучит еще сильнее:
 
-| Successful adaptation to limitation | Успешная адаптация к ограничению |
+| | |
 |--|--|
+|Successful adaptation to limitation|Успешная адаптация к ограничению|
 
 Адаптация или приспособляемость — еще один ключ тройки. Он может говорить о том, что раз это эволюционная история, то даже ригидной четверке с её фиксацией нужно учиться приспосабливаться.
 
@@ -157,4 +159,3 @@ The external recognition of one's potential despite limitations.
 Интересно, что ещё есть значение — моральное разложение. Своеобразная обратная сторона целостности 6-ой линии.
 
 Учитывая, что 41.6 — это линия рейвов, она заслуживает особого внимания. Но у меня пока не встаёт вдохновение на это. Поэтому ничего про неё не скажу.
-
