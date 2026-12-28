@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="e2-heading">
+  <form class="e2-search-box" id="search-form" method="get" role="search">
+    <label>
+      <span class="e2-search-icon"><span class="e2-svgi">{{ partial "aegea/icon.html" "loupe" }}</span></span>
+      <input type="search" inputmode="search" name="query" id="query" placeholder="Поиск" aria-label="Поиск" required>
+    </label>
+  </form>
+</div>
+<div class="e2-note-list" id="search-results" data-index="{{ "index.json" | relURL }}" aria-live="polite"></div>
+{{ end }}
+{{ define "scripts" }}
+{{- range slice "lunr.min.js" "lunr.stemmer.support.min.js" "lunr.ru.min.js" "lunr.multi.min.js" }}
+<script src="{{ printf "js/vendor/%s" . | relURL }}" defer></script>
+{{- end }}
+{{- with resources.Get "search.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{- end }}
+{{ end }}

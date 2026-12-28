@@ -1,0 +1,62 @@
+/* Дополнения к стилям Эгеи. Файлы в assets/aegea/ не правим */
+
+/* Типографика: общая для всех тем */
+:root {
+  --smallFontSize: 14px;
+  --smallLineHeight: 18px;
+}
+.e2-text p,
+.e2-text ul,
+.e2-text ol,
+.e2-text blockquote { margin-bottom: 16px; }
+.e2-text h2 { font-weight: bold; }
+
+/* Markdown даёт strong, а не b */
+.e2-text strong { font-weight: bold; color: var(--boldColor); }
+.e2-text em { font-style: italic; }
+
+/* В Эгее списки без маркеров; в постах блога без них теряется структура */
+.e2-text ul li { list-style-type: disc; }
+.e2-text li > p { margin-bottom: 0; }
+
+/* Широкие таблицы прокручиваются внутри себя и не растягивают страницу */
+.e2-text table { display: block; max-width: 100%; overflow-x: auto; margin: 0 0 20px; }
+
+.e2-text img, .e2-text iframe, .e2-text video { max-width: 100%; }
+.e2-text img { height: auto; }
+
+/* Выделения, заданные прямо в постах, приводим к цвету выделения темы */
+.e2-text span[style*="background-color"] { background-color: var(--markedTextBackground) !important; }
+
+/* Архив */
+.archive-year { margin-bottom: 40px; }
+.archive-year p { margin-bottom: 6px; }
+
+.e2-note-snippet mark { color: inherit; }
+
+.site-footer-links { margin-bottom: 4px; }
+
+/* Белая половина аватара иначе сливается со светлым фоном */
+.e2-user-picture-image { box-shadow: 0 0 0 1px var(--thinRuleColor); }
+
+/* Кнопки «Поделиться» */
+.share { display: flex; flex-wrap: wrap; }
+.share-button { font-family: inherit; cursor: pointer; white-space: nowrap; }
+.share-button[hidden] { display: none; }
+.share-button .e2-svgi { width: 14px; height: 14px; }
+
+/* Светлый и тёмный режим */
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }
+.mode-toggle { border: 0; background: none; }
+.mode-toggle[hidden],
+:root[data-mode="light"] .mode-toggle-sun,
+:root[data-mode="dark"] .mode-toggle-moon { display: none; }
+.e2-band-full-size .band-item .mode-toggle { color: var(--foregroundColor); }
+.e2-band-full-size .band-item .mode-toggle:hover { color: var(--hoverColor); }
+
+/* Выбор темы в подвале */
+.schemes button { margin: 0 0 0 6px; padding: 0; border: 0; border-bottom: 1px solid var(--thinRuleColor); background: none; color: var(--foregroundColor); cursor: pointer; }
+.schemes button:hover { color: var(--hoverColor); border-color: var(--hoverUnderlineColor); }
+.schemes button[aria-pressed="true"] { border-color: transparent; color: var(--activeColor); font-weight: bold; cursor: default; }
+.mode-toggle:focus-visible, .schemes button:focus-visible, .share-button:focus-visible { outline: 2px solid var(--linkColor); outline-offset: 2px; }

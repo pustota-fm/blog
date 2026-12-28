@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="e2-heading"><h2>Теги</h2></div>
+{{- $max := 1 }}
+{{- range .Data.Terms.ByCount }}{{ $max = math.Max $max .Count }}{{ end }}
+<div class="e2-tags">
+{{- range .Data.Terms.Alphabetical }}
+  {{- /* Чем больше заметок, тем заметнее тег: формула Эгеи */}}
+  {{- $opacity := add 0.3 (mul 0.7 (math.Pow (div (float .Count) $max) 0.7)) }}
+  <a href="{{ .Page.RelPermalink }}" class="e2-tag" style="opacity: {{ printf "%.2f" $opacity | safeCSS }}">{{ .Page.LinkTitle }}</a>
+{{- end }}
+</div>
+{{ end }}

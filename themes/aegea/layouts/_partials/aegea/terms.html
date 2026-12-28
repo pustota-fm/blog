@@ -1,0 +1,6 @@
+{{- /* Теги заметки: таксономия раздела называется <раздел>tags */ -}}
+{{- $terms := slice }}
+{{- if .IsPage }}
+  {{- with .GetTerms (printf "%stags" .Section) }}{{ $terms = . }}{{ end }}
+{{- end }}
+{{- return $terms }}

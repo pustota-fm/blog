@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="e2-heading">
+  <h2>{{ .Title }}</h2>
+  <div class="e2-heading-meta">{{ T "notes" (len .Pages) }} · <a href="{{ .Parent.RelPermalink }}">Все теги</a></div>
+  {{- with .Content }}
+  <div class="e2-heading-description e2-text">{{ . }}</div>
+  {{- end }}
+</div>
+<div class="e2-note-list">
+{{- range .Pages.ByDate.Reverse }}
+{{ partial "aegea/snippet.html" . }}
+{{- end }}
+</div>
+{{ end }}

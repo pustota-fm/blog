@@ -1,0 +1,18 @@
+{{- $notes := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- $dated := $notes.ByDate }}
+<footer class="footer">
+  <div class="site-footer-links">
+    © {{ site.Params.author }}
+    {{- with $dated }}, {{ (index . 0).Date.Year }}{{ if ne now.Year (index . 0).Date.Year }}—{{ now.Year }}{{ end }}{{ end }}
+    {{ with site.Home.OutputFormats.Get "rss" }}<a class="e2-rss-button" href="{{ .RelPermalink }}">РСС</a>{{ end }}
+    {{- with site.Params.social.telegram }} · <a href="{{ . }}">Телеграм-канал</a>{{ end }}
+  </div>
+  <div class="schemes js-schemes" hidden>
+    Тема:
+    {{- range slice (slice "plain" "Простая") (slice "acute" "Акут") (slice "gal" "Галь") (slice "fiesta" "Фиеста") }}
+    <button type="button" value="{{ index . 0 }}">{{ index . 1 }}</button>
+    {{- end }}
+  </div>
+  {{- /* Ссылка на Эгею обязательна по условиям движка */}}
+  <div class="engine"><span>Движок — <a href="https://blogengine.ru/" class="nu"><u>Эгея</u> <span class="e2-svgi">{{ partial "aegea/icon.html" "aegea" }}</span></a></span></div>
+</footer>

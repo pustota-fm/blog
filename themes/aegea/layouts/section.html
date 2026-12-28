@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="e2-heading">
+  <h2>{{ .Title }}</h2>
+  <div class="e2-heading-meta">{{ T "notes" (len .RegularPages) }} · <a href="{{ "tags/" | relURL }}">Все теги</a></div>
+</div>
+{{- range .RegularPages.GroupByDate "2006" }}
+<section class="archive-year e2-text">
+  <div class="e2-section-heading">{{ .Key }}</div>
+  {{- range .Pages }}
+  <p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}

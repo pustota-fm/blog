@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ partial "aegea/note.html" (dict "page" . "only" true) }}
+{{- with site.RegularPages.Related . | first 4 }}
+<aside>
+  <div class="e2-section-heading">См. также</div>
+  <div class="e2-notes-gallery">
+    {{- range . }}
+    <div class="e2-notes-gallery-area"><div class="e2-notes-gallery-item"><div class="e2-notes-gallery-text">
+      <div class="e2-notes-gallery-item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+      <div class="e2-notes-gallery-item-meta">{{ .Date | time.Format "2 January 2006" }}</div>
+    </div></div></div>
+    {{- end }}
+  </div>
+</aside>
+{{- end }}
+{{- $prev := false }}{{ $next := false }}
+{{- with .PrevInSection }}{{ $prev = dict "url" .RelPermalink "title" .Title }}{{ end }}
+{{- with .NextInSection }}{{ $next = dict "url" .RelPermalink "title" .Title }}{{ end }}
+{{ partial "aegea/pages.html" (dict "prev" $prev "next" $next) }}
+{{ end }}
+{{ define "scripts" }}
+{{- with resources.Get "share.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{- end }}
+{{ end }}

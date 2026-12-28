@@ -1,0 +1,5 @@
+[notes]
+one = "{{ .Count }} заметка"
+few = "{{ .Count }} заметки"
+many = "{{ .Count }} заметок"
+other = "{{ .Count }} заметки"

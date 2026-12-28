@@ -1,0 +1,52 @@
+{{- /* Наследование тем как в Эгее (based_on): базовая тема, затем правки производной */ -}}
+{{- $layers := dict
+  "plain"  (slice "plain")
+  "acute"  (slice "plain" "acute")
+  "gal"    (slice "plain" "acute" "gal")
+  "fiesta" (slice "plain" "fiesta")
+}}
+{{- $default := site.Params.scheme | default "plain" }}
+{{- if not (isset $layers $default) }}
+  {{- errorf "aegea: неизвестная тема params.scheme = %q, есть plain, acute, gal, fiesta" $default }}
+{{- end }}
+{{- /* В Эгее тёмный режим включает только система. Чтобы его мог выбрать читатель,
+    то же правило привязываем к html[data-mode], а режим системы узнаёт скрипт ниже */}}
+{{- $darkRule := `@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s+\.e2-responds-to-dark-mode` }}
+{{- $darkByMode := `@media all{:root[data-mode="dark"] .e2-responds-to-dark-mode` }}
+{{- $urls := dict }}
+{{- $noscript := "" }}
+{{- range $name, $parts := $layers }}
+  {{- $files := slice }}
+  {{- range $parts }}{{ $files = $files | append (resources.Get (printf "aegea/%s.css" .)) }}{{ end }}
+  {{- $files = $files | append (resources.Get "hugo.css") }}
+  {{- $source := $files | resources.Concat (printf "css/source-%s.css" $name) }}
+  {{- if not (findRE $darkRule $source.Content 1) }}
+    {{- errorf "aegea: в стилях %q не найден тёмный режим, проверь $darkRule" $name }}
+  {{- end }}
+  {{- $css := replaceRE $darkRule $darkByMode $source.Content | resources.FromString (printf "css/aegea-%s.css" $name) | minify | fingerprint }}
+  {{- $urls = merge $urls (dict $name $css.RelPermalink) }}
+  {{- if eq $name $default }}{{ $noscript = ($source | minify | fingerprint).RelPermalink }}{{ end }}
+{{- end }}
+<script>
+(function () {
+  const urls = {{ $urls }};
+  let scheme = {{ $default }};
+  let mode = null;
+  // Хранилище может быть запрещено настройками браузера: тогда остаётся вид по умолчанию
+  try {
+    const saved = localStorage.getItem('scheme');
+    if (urls[saved]) scheme = saved;
+    mode = localStorage.getItem('mode');
+  } catch (error) {
+    console.warn('Saved appearance is unavailable:', error);
+  }
+  if (mode !== 'light' && mode !== 'dark') {
+    mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.mode = mode;
+  window.aegea = { urls: urls, scheme: scheme };
+  // Подключаем до отрисовки: замена стилей после загрузки давала бы мигание
+  document.write('<link rel="stylesheet" id="scheme-css" href="' + urls[scheme] + '">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="{{ $noscript }}"></noscript>

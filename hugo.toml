@@ -1,6 +1,6 @@
 baseURL = "https://pustota-fm.github.io/blog/"
 title = "Pustota.fm"
-theme = "init"
+theme = "aegea"
 defaultContentLanguage = "ru"
 locale = "ru-RU"
 enableRobotsTXT = true
@@ -35,6 +35,7 @@ capitalizeListTitles = false   # теги как есть: «заметки», �
     weight = 100
 
 [params]
+  scheme = "plain"   # тема по умолчанию: plain — «Простая», acute — «Акут», gal — «Галь», fiesta — «Фиеста»
   author = "Мирра Трубникова"
   description = "Блог о Дизайне Человека с Миррой Трубниковой"
   mainSections = ["posts"]   # заметки этих разделов — на главной и в поиске
@@ -62,8 +63,8 @@ capitalizeListTitles = false   # теги как есть: «заметки», �
   pageRef = "/poststags/напутствия"
   weight = 3
 [[menu.main]]
-  name = "Телеграм-канал"
-  url = "https://t.me/k_sebe_tochno"
+  name = "Заметки"
+  pageRef = "/poststags/заметки"
   weight = 4
 
 [markup]

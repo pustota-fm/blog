@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+{{ partial "aegea/head.html" . }}
+</head>
+<body class="e2-responds-to-dark-mode">
+<div class="common">
+{{ partial "aegea/header.html" . }}
+<main class="content">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "aegea/footer.html" . }}
+</div>
+{{- range slice "band.js" "mode.js" "schemes.js" }}
+{{- with resources.Get . | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{- end }}
+{{- end }}
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

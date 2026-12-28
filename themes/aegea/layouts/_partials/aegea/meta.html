@@ -1,0 +1,10 @@
+<div class="e2-band e2-band-meta-size e2-note-meta"><div class="e2-band-scrollable js-band-scrollable"><div class="js-band-scrollable-inner">
+  <nav>
+    {{- if not .Date.IsZero }}
+    <div class="band-item"><div class="band-item-inner"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time></div></div>
+    {{- end }}
+    {{- range partial "aegea/terms.html" . }}
+    <div class="band-item"><a href="{{ .RelPermalink }}" class="e2-tag band-item-inner">{{ .LinkTitle }}</a></div>
+    {{- end }}
+  </nav>
+</div></div></div>

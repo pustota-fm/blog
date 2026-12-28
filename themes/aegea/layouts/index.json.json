@@ -1,0 +1,8 @@
+{{- /* Индекс поиска: заметки разделов из params.mainSections */ -}}
+{{- $docs := slice }}
+{{- range where site.RegularPages "Section" "in" site.Params.mainSections }}
+  {{- $tags := slice }}
+  {{- range partial "aegea/terms.html" . }}{{ $tags = $tags | append .LinkTitle }}{{ end }}
+  {{- $docs = $docs | append (dict "uri" .RelPermalink "title" .Title "content" (.Plain | htmlUnescape) "tags" $tags "date" (.Date | time.Format "2 January 2006")) }}
+{{- end }}
+{{- $docs | jsonify }}

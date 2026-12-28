@@ -1,0 +1,9 @@
+{{- /* Обычные ссылки: без счётчиков и запросов к соцсетям, пока читатель сам не нажмёт.
+    Пробелы кодируем как %20: плюсы Телеграм может показать в тексте */ -}}
+{{- $telegram := printf "https://t.me/share/url?%s" (replace (querify "url" .Permalink "text" .Title) "+" "%20") }}
+{{- $vk := printf "https://vk.com/share.php?%s" (replace (querify "url" .Permalink "title" .Title) "+" "%20") }}
+<div class="e2-note-likes share" aria-label="Поделиться">
+  <a class="e2-note-follow-button share-button" href="{{ $telegram }}" target="_blank" rel="noopener"><span class="e2-svgi">{{ partial "aegea/icon.html" "telegram" }}</span> Телеграм</a>
+  <a class="e2-note-follow-button share-button" href="{{ $vk }}" target="_blank" rel="noopener"><span class="e2-svgi">{{ partial "aegea/icon.html" "vk" }}</span> ВКонтакте</a>
+  <button type="button" class="e2-note-follow-button share-button js-copy-link" data-url="{{ .Permalink }}" hidden>Скопировать ссылку</button>
+</div>

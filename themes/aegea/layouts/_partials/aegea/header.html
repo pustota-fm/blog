@@ -1,0 +1,45 @@
+{{- $page := . }}
+<header class="flag">
+  <div class="header-content">
+    <div class="header-description">
+      <div class="title">
+        <div class="title-inner">
+          <div class="logo-marginal">{{ partial "aegea/userpic.html" . }}</div>
+          <div class="logo">{{ partial "aegea/userpic.html" . }}</div>
+          <h1>{{ if and .IsHome (eq .Paginator.PageNumber 1) }}{{ site.Title }}{{ else }}<a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>{{ end }}</h1>
+        </div>
+        <div>{{ site.Params.description }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="header-menu">
+    <div class="e2-band e2-band-full-size">
+      <div class="e2-band-scrollable js-band-scrollable"><div class="js-band-scrollable-inner">
+        <nav>
+        {{- range site.Menus.main }}
+          {{- $current := $page.IsMenuCurrent .Menu . }}
+          <div class="band-item{{ if $current }} band-item-current{{ end }}">
+            {{- if $current }}<span class="band-item-inner">{{ .Name }}</span>{{ else }}<a class="band-item-inner" href="{{ .URL }}">{{ .Name }}</a>{{ end -}}
+          </div>
+        {{- end }}
+        </nav>
+      </div></div>
+      <div class="e2-band-sticky">
+        {{- if ne .Layout "search" }}
+        <div class="band-item"><div class="band-item-inner band-item-clickable">
+          <form class="e2-search-box-banded" action="{{ "search/" | relURL }}" method="get" role="search">
+            <label>
+              <input type="search" inputmode="search" name="query" placeholder="Поиск" aria-label="Поиск" required>
+              <span class="e2-search-icon"><span class="band-item__icon e2-svgi">{{ partial "aegea/icon.html" "loupe" }}</span></span>
+            </label>
+          </form>
+        </div></div>
+        {{- end }}
+        <div class="band-item"><button type="button" class="band-item-inner band-item-clickable mode-toggle js-mode" hidden>
+          <span class="band-item__icon e2-svgi mode-toggle-moon">{{ partial "aegea/icon.html" "moon" }}</span>
+          <span class="band-item__icon e2-svgi mode-toggle-sun">{{ partial "aegea/icon.html" "sun" }}</span>
+        </button></div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{- range .Paginator.Pages }}
+{{ partial "aegea/note.html" (dict "page" . "only" false) }}
+{{- end }}
+{{- $prev := false }}{{ $next := false }}
+{{- with .Paginator.Next }}{{ $prev = dict "url" .URL "title" "Ранее" }}{{ end }}
+{{- with .Paginator.Prev }}{{ $next = dict "url" .URL "title" "Позднее" }}{{ end }}
+{{ partial "aegea/pages.html" (dict "prev" $prev "next" $next) }}
+{{ end }}

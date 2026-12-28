@@ -1,0 +1,7 @@
+{{- /* prev и next: словари url и title */ -}}
+{{- if or .prev .next }}
+<div class="e2-pages"><div class="e2-pages-prev-next">
+  <div class="e2-pages-prev">{{ with .prev }}<span class="e2-keyboard-shortcut">←</span><a href="{{ .url }}">{{ .title }}</a>{{ end }}</div>
+  <div class="e2-pages-next">{{ with .next }}<span class="e2-keyboard-shortcut">→</span><a href="{{ .url }}">{{ .title }}</a>{{ end }}</div>
+</div></div>
+{{- end }}

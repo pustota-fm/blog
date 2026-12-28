@@ -1,0 +1,7 @@
+<div class="e2-note-snippet">
+  <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+  {{- with .Plain | htmlUnescape | truncate 240 }}
+  <div class="e2-note-snippet-text"><p>{{ . }}</p></div>
+  {{- end }}
+  {{ partial "aegea/meta.html" . }}
+</div>

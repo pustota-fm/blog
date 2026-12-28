@@ -1,0 +1,9 @@
+name = "Aegea"
+description = "Оформление движка «Эгея» (blogengine.ru) для Hugo: «Простая», «Акут», «Галь», «Фиеста»"
+homepage = "https://blogengine.ru/"
+min_version = "0.146.0"
+
+[original]
+  name = "Эгея 11.5, сборка 4199"
+  author = "Илья Бирман"
+  homepage = "https://blogengine.ru/"

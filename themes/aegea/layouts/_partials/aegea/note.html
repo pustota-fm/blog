@@ -1,0 +1,14 @@
+{{- /* page — заметка, only — открыта отдельно, заголовок без ссылки */ -}}
+{{- $note := .page }}
+<div class="e2-note">
+  <article>
+    <h1>{{ if .only }}{{ $note.Title }}{{ else }}<a href="{{ $note.RelPermalink }}">{{ $note.Title }}</a>{{ end }}</h1>
+    {{- with $note.Content }}
+    <div class="e2-note-text e2-text">{{ . }}</div>
+    {{- end }}
+  </article>
+  {{- if .only }}
+  {{ partial "aegea/share.html" $note }}
+  {{- end }}
+  {{ partial "aegea/meta.html" $note }}
+</div>
