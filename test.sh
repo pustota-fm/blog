@@ -9,10 +9,11 @@ fail() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
 
 echo ""
 echo "=== Build ==="
-if hugo --minify --quiet 2>/tmp/hugo_err; then
+# stderr goes to a variable, not a temp file: nothing is written outside the repo
+if hugo_err=$(hugo --minify --quiet 2>&1 >/dev/null); then
   ok "hugo build"
 else
-  fail "hugo build: $(cat /tmp/hugo_err)"
+  fail "hugo build: $hugo_err"
   exit 1
 fi
 
